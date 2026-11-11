@@ -21,7 +21,7 @@ with trainers that use the Ctrl keys (Vail, VBand, morsecode.world).
 
 ## Project status
 
-Prototype, firmware **0.2.0**. Done: keyer, paddle filter, buzzer or speaker sidetone, button control, USB keyboard,
+Prototype, firmware **0.3.0**. Done: keyer, paddle filter, buzzer and speaker sidetone outputs, button control, USB keyboard,
 KEY/PTT outputs. Planned: headphone output with PC audio mix, galvanically isolated KEY/PTT with a training/transmit
 switch, settings stored in the key and adjustable from the application.
 Plan: [docs/stage-plan.md](https://github.com/OK2MTW/morse-key-hw/blob/main/docs/stage-plan.md).

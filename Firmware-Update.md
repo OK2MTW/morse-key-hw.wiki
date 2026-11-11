@@ -14,12 +14,12 @@ No program is needed – just copy a file. Works on Windows, macOS and Linux.
    | **STMF411BOOT** | STM32F411 |
    | **BlackPill** | STM32F401 |
 
-4. Copy the file **for the same chip and for what is connected to B8**:
+4. Copy the file **for the same chip**:
 
-   | Chip | Active buzzer | Speaker / passive transducer |
-   |---|---|---|
-   | STM32F411 | [cwkey-f411-buzzer.uf2](https://raw.githubusercontent.com/OK2MTW/morse-key-hw/main/firmware/latest/cwkey-f411-buzzer.uf2) | [cwkey-f411-speaker.uf2](https://raw.githubusercontent.com/OK2MTW/morse-key-hw/main/firmware/latest/cwkey-f411-speaker.uf2) |
-   | STM32F401 | [cwkey-f401-buzzer.uf2](https://raw.githubusercontent.com/OK2MTW/morse-key-hw/main/firmware/latest/cwkey-f401-buzzer.uf2) | [cwkey-f401-speaker.uf2](https://raw.githubusercontent.com/OK2MTW/morse-key-hw/main/firmware/latest/cwkey-f401-speaker.uf2) |
+   | Chip | File |
+   |---|---|
+   | STM32F411 | [cwkey-f411.uf2](https://raw.githubusercontent.com/OK2MTW/morse-key-hw/main/firmware/latest/cwkey-f411.uf2) |
+   | STM32F401 | [cwkey-f401.uf2](https://raw.githubusercontent.com/OK2MTW/morse-key-hw/main/firmware/latest/cwkey-f401.uf2) |
 
 5. The key writes the file, restarts by itself and **the drive disappears**. The system may say the drive was not
    ejected properly – that is fine.
@@ -40,5 +40,4 @@ The links above always point to the newest release (folder
 
 ## I copied the file for the wrong chip
 Nothing is broken – the bootloader stays. The key just does not start (LED does not blink, no keyboard appears).
-Press NRST twice again and copy the right file. A wrong buzzer/speaker variant only gives no or a strange sidetone –
-copy the other one.
+Press NRST twice again and copy the right file.

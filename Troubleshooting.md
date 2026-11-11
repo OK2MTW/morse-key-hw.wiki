@@ -20,8 +20,8 @@
   [Hardware and wiring](Hardware-and-Wiring#noise-filter-recommended).
 
 ## Sidetone
-- **Buzzer silent:** check the polarity (+ to B8). With the *buzzer* firmware the buzzer must be **active** (beeps by itself on 3 V).
-- **Passive transducer / speaker silent or clicking:** it needs the *speaker* firmware and a transistor (see
+- **Buzzer silent:** check the polarity (+ to B8). A buzzer on B8 must be **active** (beeps by itself on 3 V).
+- **Passive transducer / speaker silent or clicking:** it belongs on **A8** through a transistor, not on B8 (see
   [Hardware and wiring](Hardware-and-Wiring#speaker-instead-of-the-buzzer)); check the diode and the transistor pins.
 - **Too loud:** a 100–470 Ω resistor in series (buzzer).
 

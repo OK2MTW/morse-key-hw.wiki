@@ -9,9 +9,9 @@
    (TRS)       ──┼─► B7 dah     - contact bounce / noise filter  ├──────────► PC / phone (OTG) / power bank
                ──┼─► GND        - iambic B keyer, 20–60 WPM      │   USB keyboard (HID) + 5 V power
                  │              - speed announced in Morse       │
-   SIDETONE ◄────┼── B8         KEY button (PA0) on the board    │
-   buzzer or     │              blue LED (PC13) on the board     │
-   speaker       │                                               │
+   BUZZER  ◄─────┼── B8         KEY button (PA0) on the board    │
+   SPEAKER ◄─NPN─┼── A8         blue LED (PC13) on the board     │
+   (either one)  │                                               │
    TRANSMITTER ◄─┼── B9 KEY ─► NPN ─► rig key input              │
                ◄─┼── B5 PTT ─► NPN ─► rig PTT input              │
                  └──────────────────────────────────────────────┘
@@ -25,8 +25,8 @@ No custom PCB is needed yet: a breadboard or a piece of perfboard and a few wire
 |---|---|---|
 | WeAct Black Pill (STM32F411CEU6 or STM32F401CxU6) | 1 | USB-C, BOOT0, NRST and KEY buttons. **Read the chip type on the package** – the firmware differs. |
 | 3.5 mm stereo jack socket | 1 | panel or PCB mount, for the paddles |
-| **either** active buzzer 3–5 V, Ø 12 mm | 1 | e.g. 32SC4120LF – **active** = beeps by itself on 3 V. Fixed pitch (~4 kHz). → *buzzer* firmware |
-| **or** passive transducer Ø 12 mm (16–42 Ω) or mini speaker 8 Ω + NPN transistor + 1N4148 | 1 | adjustable pitch and volume, soft tone. → *speaker* firmware |
+| **either** active buzzer 3–5 V, Ø 12 mm | 1 | e.g. 32SC4120LF – **active** = beeps by itself on 3 V. Fixed pitch (~4 kHz). → pin **B8** |
+| **or** passive transducer Ø 12 mm (16–42 Ω) or mini speaker 8 Ω + NPN transistor + 1N4148 + 1 kΩ + 10 kΩ | 1 | softer tone, pitch and volume set by the firmware. → pin **A8** |
 | USB-C cable (+ OTG adapter for a phone) | 1 | |
 | optional: 2× 4.7 kΩ, 2× 1 kΩ, 2× 22 nF | | noise filter for the paddle inputs |
 | optional (transmitter): 2× NPN (2N2222/BC547), 2× 2.2 kΩ, 2× 47 kΩ, jack(s) for the rig | | KEY and PTT outputs |
@@ -41,10 +41,13 @@ The square chip in the middle of the board is marked `STM32F411CEU6`, or `STM32F
 |---|---|---|
 | **B6** | dit paddle | jack tip |
 | **B7** | dah paddle | jack ring |
-| **B8** | sidetone | buzzer (+), or the base resistor of the speaker transistor |
+| **B8** | sidetone, buzzer | active buzzer (+) |
+| **A8** | sidetone, speaker | base resistor of the speaker transistor |
 | **B9** | KEY output | base resistor of the KEY transistor |
 | **B5** | PTT output | base resistor of the PTT transistor |
 | **G** | ground | jack sleeve, buzzer (−), transistor emitters |
+
+The same firmware drives **both** sidetone outputs at once – connect either a buzzer to B8 or a speaker to A8 (or both).
 | KEY, LED | button and LED | nothing, already on the board |
 
 **Do not use:** A11, A12 (USB), A13, A14 (SWD), B2 (BOOT1).
@@ -83,7 +86,7 @@ The firmware filters contact bounce itself, but a long cable or a nearby transmi
 
 ## Speaker instead of the buzzer
 
-Use this for an adjustable, softer tone (default 700 Hz, soft edges, no clicks). It needs the **speaker** firmware.
+Use this for a softer tone (default 700 Hz, soft edges, no clicks). It uses pin **A8**; the firmware is the same.
 
 Part: a **passive electromagnetic transducer Ø 12 mm** (same size and 7.6 mm pin pitch as the 12 mm buzzer), coil
 16–42 Ω, rated 3–5 V – e.g. Same Sky/CUI CEM-1203(42) or a generic "12085 passive 16 Ω" type (check the datasheet).
@@ -91,17 +94,20 @@ For a fuller, lower tone: a **mini speaker Ø 20–28 mm, 8 Ω** with a 33–47 
 A passive part must **not** beep on DC – if it does, it is an active buzzer.
 
 ```
-   5V ──────┬───────────────┐
-            │               │
-      (+) TRANSDUCER    1N4148 (cathode to 5V)
-      (−)   │               │
-            ├───────────────┘
-            │  [10–47 Ω, optional, limits the coil current]
-            C
-   B8 ─[1k]─B   NPN  (2N2222 / S8050; BC547 only with the transducer, not with an 8 Ω speaker)
-            E
-            │
-   G  ──────┘
+   5V ───┬────────────┐
+         │            │
+     (+) TRANSDUCER   1N4148 (cathode to 5V)
+     (−) │            │
+         ├────────────┘
+         │  [10–47 Ω, optional, limits the coil current]
+         │
+         └──────── collector
+                        NPN 2N2222 / S8050 (BC547 only with the 12 mm transducer, not with an 8 Ω speaker)
+   A8 ──[1k]──┬──── base
+              │
+           [10k]    keeps the transistor off while A8 floats (reset, bootloader)
+              │
+   G  ────────┴──── emitter
 ```
 
 ## KEY and PTT outputs for a transmitter
@@ -133,6 +139,6 @@ Some power banks switch off at low load; use one with a low-current mode.
 | | |
 |---|---|
 | Paddle inputs | 3.3 V logic, internal pull-up (~40 kΩ), contact current < 0.1 mA (~0.7 mA with an external 4.7 kΩ) |
-| Sidetone output B8 | 3.3 V; buzzer up to ~10 mA directly, speaker via a transistor |
+| Sidetone outputs | B8: 3.3 V for an active buzzer up to ~10 mA; A8: PWM 3.3 V logic to a transistor base |
 | KEY/PTT outputs B9/B5 | 3.3 V logic to a transistor base, active HIGH |
 | Supply | < 100 mA from USB 5 V |

@@ -12,8 +12,8 @@ A new Black Pill only has the factory **USB DFU** bootloader. Use it **once** to
 | STM32F411CEU6 | [cwkey-f411-full.bin](https://raw.githubusercontent.com/OK2MTW/morse-key-hw/main/firmware/latest/cwkey-f411-full.bin) |
 | STM32F401CCU6 / CDU6 / CEU6 | [cwkey-f401-full.bin](https://raw.githubusercontent.com/OK2MTW/morse-key-hw/main/firmware/latest/cwkey-f401-full.bin) |
 
-How to tell the chip: [Hardware and wiring](Hardware-and-Wiring#f411-or-f401). The file contains the **buzzer** firmware;
-with a speaker, copy the speaker `.uf2` afterwards ([Firmware update](Firmware-Update)).
+How to tell the chip: [Hardware and wiring](Hardware-and-Wiring#f411-or-f401). The same firmware works with a buzzer
+(B8) and a speaker (A8).
 
 ## 2. Install STM32CubeProgrammer
 
