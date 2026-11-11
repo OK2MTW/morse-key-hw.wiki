@@ -47,3 +47,12 @@
 ## The firmware does not run although flashing succeeded
 Most often the file is for the other chip (F411 × F401). F411 firmware does not start on an F401 board at all.
 Check the marking on the chip and flash the right file.
+
+## After updating to 0.4.0 the key does not appear
+0.4.0 has a new USB stack and had not been tested on hardware when it was published. If no keyboard appears after the
+update: press NRST twice, and copy the 0.3.0 file for your chip from
+[firmware/dist/cwkey-0.3.0](https://github.com/OK2MTW/morse-key-hw/tree/main/firmware/dist/cwkey-0.3.0)
+(`cwkey-0.3.0-f411.uf2` or `cwkey-0.3.0-f401.uf2`). The bootloader is not affected. Please report it as an issue.
+
+## Strange settings (speed, mode, no sidetone)
+Since 0.4.0 settings are remembered. Restore the defaults: hold KEY while plugging in (the sidetone sends "R").

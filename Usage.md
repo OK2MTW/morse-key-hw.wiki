@@ -4,13 +4,22 @@
 
 | Action | Result |
 |---|---|
-| short press **KEY** | next speed: 20 → 30 → 40 → 50 → 60 → 20 WPM. The sidetone sends the new number in Morse, already at the new speed. |
+| short press **KEY** | next speed: 20 → 30 → 40 → 50 → 60 → 20 WPM (from any other speed: the next step above). The sidetone sends the new number in Morse, already at the new speed. |
 | long press **KEY** (1 s) | switches the USB mode **B ↔ C**, the sidetone sends "B" or "C" (while you still hold the button) |
 | paddle during an announcement | stops the announcement |
 | blue LED after power-up | **1 long blink** = all fine, **3 short** = the crystal did not start (USB may misbehave) |
 | blue LED while keying | lights for every dit and dah |
 
-After power-up the key always starts at **20 WPM, mode B**. Settings are not remembered yet.
+Since 0.4.0 the key **remembers its settings** (saved about 5 s after the last change). Factory defaults (20 WPM, mode B):
+**hold KEY while plugging in** – the sidetone sends "R".
+
+## Settings from the application (since 0.4.0)
+In Chrome/Edge (PC, Android) and Firefox the key also appears as a MIDI device "CW Key". An application can then read and
+change all settings – speed 5–60 WPM, iambic A/B, dah ratio, weight, element memory, paddle swap, USB mode, sidetone on/off,
+speaker pitch and volume, PTT on/off, lead and hang time – and switch the key into its bootloader for a firmware update.
+Nothing on this channel can key the transmitter. Test page:
+[tools/miditest.html](https://github.com/OK2MTW/morse-key-hw/blob/main/tools/miditest.html) (open it from https or localhost).
+Safari / iPhone have no Web MIDI; there the button is the only control.
 
 ## Keyer
 - **Iambic B** with element memory: pressing the other paddle during a dit or dah is remembered and sent after it.

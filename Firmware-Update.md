@@ -6,7 +6,7 @@ No program is needed – just copy a file. Works on Windows, macOS and Linux.
 ## Steps
 
 1. Connect the key to the computer.
-2. **Press NRST twice quickly** (both presses within half a second).
+2. **Press NRST twice quickly** (both presses within half a second). Since 0.4.0 an application with Web MIDI can do this step for you.
 3. A USB drive appears:
 
    | Drive name | Chip |
