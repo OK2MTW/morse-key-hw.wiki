@@ -7,7 +7,7 @@
    PADDLES       │              WeAct Black Pill                │
    3.5 mm jack ──┼─► B6 dit     STM32F411 or STM32F401          │   USB-C
    (TRS)       ──┼─► B7 dah     - contact bounce / noise filter  ├──────────► PC / phone (OTG) / power bank
-               ──┼─► GND        - iambic B keyer, 20–60 WPM      │   USB keyboard (HID) + 5 V power
+               ──┼─► GND        - iambic B keyer, 20–40 WPM      │   USB keyboard (HID) + 5 V power
                  │              - speed announced in Morse       │
    BUZZER  ◄─────┼── B8         KEY button (PA0) on the board    │
    SPEAKER ◄─NPN─┼── A8         blue LED (PC13) on the board     │

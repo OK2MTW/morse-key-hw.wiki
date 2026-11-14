@@ -4,7 +4,7 @@
 
 | Action | Result |
 |---|---|
-| short press **KEY** | next speed: 20 → 30 → 40 → 50 → 60 → 20 WPM (from any other speed: the next step above). The sidetone sends the new number in Morse, already at the new speed. |
+| short press **KEY** | next speed: 20 → 24 → 28 → 32 → 36 → 40 → 20 WPM (from any other speed: the next step above). After power-up the key always starts at 20 WPM. The sidetone sends the new number in Morse, already at the new speed. |
 | long press **KEY** (1 s) | switches the USB mode **B ↔ C**, the sidetone sends "B" or "C" (while you still hold the button) |
 | paddle during an announcement | stops the announcement |
 | blue LED after power-up | **1 long blink** = all fine, **3 short** = the crystal did not start (USB may misbehave) |

@@ -3,7 +3,7 @@
 Welcome to the wiki of [morse-key-hw](https://github.com/OK2MTW/morse-key-hw). **CW Key** is a small keyer built on a
 cheap **WeAct Black Pill** board. Connect iambic or single-lever paddles and it:
 
-- forms dits and dahs with machine timing (iambic B, 20–60 WPM),
+- forms dits and dahs with machine timing (iambic B, 20–40 WPM),
 - plays them immediately on a buzzer or speaker, so the sidetone has no delay,
 - sends the keying to a computer or phone as a **USB keyboard**, without drivers, to any browser,
 - can key a transmitter through its KEY and PTT outputs.
