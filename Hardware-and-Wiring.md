@@ -26,7 +26,7 @@ No custom PCB is needed yet: a breadboard or a piece of perfboard and a few wire
 | WeAct Black Pill (STM32F411CEU6 or STM32F401CxU6) | 1 | USB-C, BOOT0, NRST and KEY buttons. **Read the chip type on the package** – the firmware differs. |
 | 3.5 mm stereo jack socket | 1 | panel or PCB mount, for the paddles |
 | **either** active buzzer 3–5 V, Ø 12 mm | 1 | e.g. 32SC4120LF – **active** = beeps by itself on 3 V. Fixed pitch (~4 kHz). → pin **B8** |
-| **or** passive transducer Ø 12 mm (16–42 Ω) or mini speaker 8 Ω + NPN transistor + 1N4148 + 1 kΩ + 10 kΩ | 1 | softer tone, pitch and volume set by the firmware. → pin **A8** |
+| **or** mini speaker 8 Ω + 150 Ω resistor (simplest), or passive transducer Ø 12 mm / speaker + NPN transistor + 1N4148 + 1 kΩ + 10 kΩ (louder) | 1 | sine tone, pitch and volume set from the application. → pin **A8** |
 | USB-C cable (+ OTG adapter for a phone) | 1 | |
 | optional: 2× 4.7 kΩ, 2× 1 kΩ, 2× 22 nF | | noise filter for the paddle inputs |
 | optional (transmitter): 2× NPN (2N2222/BC547), 2× 2.2 kΩ, 2× 47 kΩ, jack(s) for the rig | | KEY and PTT outputs |
@@ -42,7 +42,7 @@ The square chip in the middle of the board is marked `STM32F411CEU6`, or `STM32F
 | **B6** | dit paddle | jack tip |
 | **B7** | dah paddle | jack ring |
 | **B8** | sidetone, buzzer | active buzzer (+) |
-| **A8** | sidetone, speaker | base resistor of the speaker transistor |
+| **A8** | sidetone, speaker | speaker via 100–150 Ω, or base resistor of the speaker transistor |
 | **B9** | KEY output | base resistor of the KEY transistor |
 | **B5** | PTT output | base resistor of the PTT transistor |
 | **G** | ground | jack sleeve, buzzer (−), transistor emitters |
@@ -86,7 +86,12 @@ The firmware filters contact bounce itself, but a long cable or a nearby transmi
 
 ## Speaker instead of the buzzer
 
-Use this for a softer tone (default 700 Hz, soft edges, no clicks). It uses pin **A8**; the firmware is the same.
+Use this for a softer tone: since firmware 0.4.3 a **sine tone** (default 700 Hz, 5 ms soft edges, no clicks; pitch
+300–1200 Hz and volume 0–300 % from the application). It uses pin **A8**; the firmware is the same.
+
+**Simplest:** an 8 Ω mini speaker with a **100–150 Ω resistor** in series, straight from A8 to GND – no transistor.
+With 100 Ω the pin is at its current limit (~25–30 mA peak); 150 Ω is safer. If it is too quiet, raise the volume
+above 100 % (up to 300 %, closer to a square wave) or use the transistor stage below.
 
 Part: a **passive electromagnetic transducer Ø 12 mm** (same size and 7.6 mm pin pitch as the 12 mm buzzer), coil
 16–42 Ω, rated 3–5 V – e.g. Same Sky/CUI CEM-1203(42) or a generic "12085 passive 16 Ω" type (check the datasheet).
@@ -139,6 +144,6 @@ Some power banks switch off at low load; use one with a low-current mode.
 | | |
 |---|---|
 | Paddle inputs | 3.3 V logic, internal pull-up (~40 kΩ), contact current < 0.1 mA (~0.7 mA with an external 4.7 kΩ) |
-| Sidetone outputs | B8: 3.3 V for an active buzzer up to ~10 mA; A8: PWM 3.3 V logic to a transistor base |
+| Sidetone outputs | B8: 3.3 V for an active buzzer up to ~10 mA; A8: 48 kHz PWM sine tone, 3.3 V – 8 Ω speaker via 100–150 Ω, or a transistor base |
 | KEY/PTT outputs B9/B5 | 3.3 V logic to a transistor base, active HIGH |
 | Supply | < 100 mA from USB 5 V |

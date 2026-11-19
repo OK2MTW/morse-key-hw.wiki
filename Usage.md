@@ -16,7 +16,7 @@ Since 0.4.0 the key **remembers its settings** (saved about 5 s after the last c
 ## Settings from the application (since 0.4.0)
 In Chrome/Edge (PC, Android) and Firefox the key also appears as a MIDI device "CW Key". An application can then read and
 change all settings – speed 5–60 WPM, iambic A/B, dah ratio, weight, element memory, paddle swap, USB mode, sidetone on/off,
-speaker pitch and volume, PTT on/off, lead and hang time – and switch the key into its bootloader for a firmware update.
+speaker pitch (300–1200 Hz) and volume (0–300 %, above 100 % louder and harder), PTT on/off, lead and hang time – and switch the key into its bootloader for a firmware update.
 Nothing on this channel can key the transmitter. Test page:
 [tools/miditest.html](https://github.com/OK2MTW/morse-key-hw/blob/main/tools/miditest.html) (open it from https or localhost).
 Safari / iPhone have no Web MIDI; there the button is the only control.
