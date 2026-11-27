@@ -147,3 +147,12 @@ Some power banks switch off at low load; use one with a low-current mode.
 | Sidetone outputs | B8: 3.3 V for an active buzzer up to ~10 mA; A8: 48 kHz PWM sine tone, 3.3 V – 8 Ω speaker via 100–150 Ω, or a transistor base |
 | KEY/PTT outputs B9/B5 | 3.3 V logic to a transistor base, active HIGH |
 | Supply | < 100 mA from USB 5 V |
+
+## Enclosure and paddles (3D print)
+
+A printable enclosure with built-in paddles (designed in Onshape): STL files in
+[`mechanics/`](https://github.com/OK2MTW/morse-key-hw/tree/main/mechanics) of the repository, licensed
+**CC BY-NC 4.0** (free to print, modify and share, not for sale). The paddle contacts are set screws in the side
+walls and a spring centres the paddles; they are not in the model.
+
+![Printed enclosure](https://raw.githubusercontent.com/OK2MTW/morse-key-hw/main/docs/images/enclosure-photo.jpg)
